@@ -6,14 +6,14 @@
 <title>Inventur Baustellen</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#ffd200">
+<meta name="theme-color" content="#008281">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Inventur">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141310);--ink:light-dark(#141310,#f4f1e8);--mut:light-dark(#5d5a52,#b3ae9f);--line:light-dark(#e4e0d4,#2e2c26);--card:light-dark(#f6f4ee,#1e1c18);--y:#ffd200;--r:#d7261e;--k:#141310}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141310);--ink:light-dark(#141310,#f4f1e8);--mut:light-dark(#5d5a52,#b3ae9f);--line:light-dark(#e4e0d4,#2e2c26);--card:light-dark(#f6f4ee,#1e1c18);--y:#008281;--y2:#4cc2bc;--on-y:#ffffff;--r:#d7261e;--k:#373536}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -21,38 +21,38 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--r);outline-offset:2px}
-header{background:var(--y);color:var(--k);padding:14px max(16px,4vw) 0}
-.stripe{height:12px;background:repeating-linear-gradient(-45deg,var(--r) 0 14px,#fff 14px 28px)}
-.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1000px;margin:0 auto 12px}
-h1{font:700 clamp(30px,6vw,44px)/1.05 "Barlow Condensed",sans-serif;margin:0;flex:1 1 auto}
-.site{display:flex;gap:8px;align-items:center;flex:1 1 260px}
+header{background:#fff;color:var(--k);padding:8px max(12px,3vw) 6px;border-bottom:4px solid var(--y)}
+.top{display:flex;align-items:center;gap:12px;max-width:1000px;margin:0 auto 6px}
+h1{margin:0;flex:none;font:700 26px/1 "Barlow Condensed",sans-serif}h1 img{height:34px;width:auto;max-width:45vw;object-fit:contain;display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.site{display:flex;gap:8px;align-items:center;flex:1 1 auto}
 .site label{font-weight:600;white-space:nowrap}
 select,input,textarea{background:var(--bg);border:2px solid var(--k);border-radius:8px;min-height:44px;padding:6px 10px;font-size:16px}
-header select{flex:1;background:#fff;color:var(--k)}
-.bar{max-width:1000px;margin:0 auto 12px;display:flex;align-items:center;gap:10px;font-weight:600}
-.bar .track{flex:1;height:10px;background:rgba(0,0,0,.15);border-radius:5px;overflow:hidden}
-.bar .fill{height:100%;background:var(--k);width:0;transition:width .3s}
+header select{flex:1;width:100%;min-height:40px;padding:4px 8px;background:#fff;color:var(--k)}
+.bar{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;line-height:1.2}
+.bar .track{flex:1;height:8px;background:#e6e6e6;border-radius:4px;overflow:hidden}
+.bar .fill{height:100%;background:var(--y);width:0;transition:width .3s}
 main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.wrap{max-width:1000px;margin:0 auto;padding:14px max(16px,4vw) 110px}
+.wrap{max-width:1000px;margin:0 auto;padding:4px max(12px,3vw) 90px}
 .view{display:none}.view.on{display:block}
-.find{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2;display:grid;gap:8px}
-#q{width:100%;font-size:18px;border-color:var(--ink);padding-left:40px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23888' stroke-width='2.5'%3E%3Ccircle cx='8.5' cy='8.5' r='6'/%3E%3Cpath d='m13 13 5 5'/%3E%3C/svg%3E") 12px center no-repeat}
+.find{position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2;display:grid;gap:6px}
+#q{width:100%;font-size:17px;min-height:42px;border-color:var(--ink);padding-left:40px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23888' stroke-width='2.5'%3E%3Ccircle cx='8.5' cy='8.5' r='6'/%3E%3Cpath d='m13 13 5 5'/%3E%3C/svg%3E") 12px center no-repeat}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
-.chips button{flex:none;border:2px solid var(--line);background:var(--card);border-radius:22px;padding:6px 14px;min-height:40px;font-weight:600}
+.chips button{flex:none;border:2px solid var(--line);background:var(--card);border-radius:22px;padding:4px 12px;min-height:34px;font-weight:600}
 .chips button.on{background:var(--k);color:#fff;border-color:var(--k)}
-:root[data-theme=dark] .chips button.on{background:var(--y);color:var(--k);border-color:var(--y)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chips button.on{background:var(--y);color:var(--k);border-color:var(--y)}}
+:root[data-theme=dark] .chips button.on{background:var(--y);color:var(--on-y);border-color:var(--y)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chips button.on{background:var(--y);color:var(--on-y);border-color:var(--y)}}
 ul{list-style:none;margin:0;padding:0}
-#list li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+#list li{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}
 .nm{flex:1}
-.nm b{display:block;overflow-wrap:anywhere;hyphens:auto;font-weight:600;font-size:17px;line-height:1.25}
-.nm small{color:var(--mut);font-size:14px}
+.nm b{display:block;overflow-wrap:anywhere;hyphens:auto;font-weight:600;font-size:16px;line-height:1.2}
+.nm small{color:var(--mut);font-size:13px;line-height:1.2;display:block}
 .ctl{display:flex;align-items:center;gap:6px;flex:none}
-.ctl button{width:48px;height:48px;border-radius:10px;border:2px solid var(--k);font:700 26px/1 Barlow,sans-serif;background:var(--bg);display:grid;place-items:center}
+.ctl button{width:44px;height:44px;border-radius:10px;border:2px solid var(--k);font:700 26px/1 Barlow,sans-serif;background:var(--bg);display:grid;place-items:center}
 :root[data-theme=dark] .ctl button{border-color:#f4f1e8}
-.ctl .pl{background:var(--y);color:var(--k);border-color:var(--k)}
-.ctl input{width:72px;text-align:center;font-weight:700;font-size:20px;padding:4px}
-.ctl input.has{background:var(--y);color:var(--k);border-color:var(--k)}
+.ctl .pl{background:var(--y);color:var(--on-y);border-color:var(--y)}
+.ctl input{width:64px;min-height:44px;text-align:center;font-weight:700;font-size:20px;padding:4px}
+.ctl input.has{background:var(--y);color:var(--on-y);border-color:var(--y)}
 .empty{padding:40px 0;text-align:center;color:var(--mut)}
 .empty b{display:block;color:var(--ink);font:700 26px/1.1 "Barlow Condensed",sans-serif;margin-bottom:6px}
 h2{font:700 30px/1.1 "Barlow Condensed",sans-serif;margin:8px 0 12px}
@@ -60,7 +60,7 @@ h3{font:700 22px/1.1 "Barlow Condensed",sans-serif;margin:28px 0 10px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .row>*{flex:1 1 140px}
 .btn{border:2px solid var(--k);background:var(--k);color:#fff;border-radius:8px;min-height:44px;padding:6px 16px;font-weight:600;flex:0 0 auto}
-.btn.y{background:var(--y);color:var(--k)}
+.btn.y{background:var(--y);color:var(--on-y);border-color:var(--y)}
 .btn.o{background:transparent;color:var(--ink);border-color:var(--ink)}
 .btn.del{background:transparent;color:var(--r);border-color:var(--r)}
 textarea{width:100%;min-height:140px}
@@ -74,23 +74,23 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 td.tot{font-weight:700}
 .note{color:var(--mut);font-size:14px}
 nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--k);padding-bottom:env(safe-area-inset-bottom,0);z-index:5}
-nav button{background:none;border:0;color:#cfcabb;min-height:60px;font:600 17px/1 Barlow,sans-serif;border-top:4px solid transparent}
-nav button.on{color:var(--y);border-top-color:var(--y)}
-#toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:var(--k);color:#fff;border-radius:10px;padding:8px 8px 8px 16px;display:none;align-items:center;gap:12px;z-index:6;box-shadow:0 6px 20px rgba(0,0,0,.3);max-width:calc(100% - 32px)}
+nav button{background:none;border:0;color:#cfcabb;min-height:52px;font:600 17px/1 Barlow,sans-serif;border-top:4px solid transparent}
+nav button.on{color:var(--y2);border-top-color:var(--y2)}
+#toast{position:fixed;left:50%;bottom:68px;transform:translateX(-50%);background:var(--k);color:#fff;border-radius:10px;padding:8px 8px 8px 16px;display:none;align-items:center;gap:12px;z-index:6;box-shadow:0 6px 20px rgba(0,0,0,.3);max-width:calc(100% - 32px)}
 #toast.on{display:flex}
-#toast button{flex:none;white-space:nowrap;background:var(--y);color:var(--k);border:0;border-radius:6px;min-height:40px;padding:0 12px;font-weight:700}
+#toast button{flex:none;white-space:nowrap;background:var(--y);color:var(--on-y);border:0;border-radius:6px;min-height:40px;padding:0 12px;font-weight:700}
 #status{font-size:14px;text-align:center;padding:4px;background:var(--r);color:#fff;display:none}
 #status.on{display:block}
 .more{display:block;width:100%;margin:14px 0}
 .sites li{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
 .sites li .nm small{display:block}
 .chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500}
-.chk input{width:22px;height:22px;min-height:0;accent-color:#141310}
+.chk input{width:22px;height:22px;min-height:0;accent-color:#008281}
 .prog2{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:8px 0}
 .prog2 div{height:100%;background:var(--y);width:0}
 .star{flex:none;width:36px;height:44px;border:0;background:none;font-size:28px;line-height:1;color:var(--line);padding:0}
 .star[aria-pressed=true]{color:#e0a800}
-#list li.fav{background:light-dark(#fff6c7,#2a2410);margin-inline:-10px;padding-inline:10px;border-radius:8px}
+#list li.fav{background:light-dark(#e3f4f3,#123130);margin-inline:-10px;padding-inline:10px;border-radius:8px}
 .big{display:inline-flex;align-items:center;justify-content:center;min-height:56px;font-size:19px;padding:8px 22px;margin-top:8px;cursor:pointer}
 .empty .row{max-width:520px;margin:12px auto 0}
 [hidden]{display:none!important}
@@ -100,12 +100,11 @@ nav button.on{color:var(--y);border-top-color:var(--y)}
 <body>
 <header>
   <div class="top">
-    <h1>Inventur</h1>
-    <div class="site"><label for="site">Baustelle</label><select id="site"></select></div>
+    <h1><img id="logo" alt="Firmenlogo" hidden><span id="brandtxt">Inventur</span></h1>
+    <div class="site"><label for="site" class="sr">Baustelle</label><select id="site"></select></div>
   </div>
   <div class="bar"><span id="prog">0 von 0 gezählt</span><div class="track"><div class="fill" id="fill"></div></div></div>
 </header>
-<div class="stripe"></div>
 <div id="status"></div>
 <main id="main">
 <div class="wrap">
@@ -158,6 +157,13 @@ nav button.on{color:var(--y);border-top-color:var(--y)}
   <input id="mq" type="search" placeholder="In der Materialliste suchen" aria-label="Materialliste durchsuchen" style="width:100%;margin-top:10px">
   <ul class="mlist" id="mlist"></ul>
   <button class="btn o more" id="mmore" hidden></button>
+
+  <h3>Firmenlogo</h3>
+  <p class="note">Das Logo wird nur auf diesem Handy gespeichert und erscheint oben statt „Inventur“. Es wird nirgends hochgeladen.</p>
+  <div class="row">
+    <input type="file" id="lfile" accept="image/*" aria-label="Logo-Bild wählen">
+    <button class="btn del" id="ldel" hidden>Logo entfernen</button>
+  </div>
 
   <h3>Baustellen</h3>
   <div class="row">
@@ -465,6 +471,19 @@ $('xfile').onchange=async e=>{
 loadLocal();render();
 try{navigator.storage?.persist?.()}catch{}
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),K='inv.logo';
+const get=()=>{try{return localStorage.getItem(K)}catch{return null}};
+function show(){const d=get(),img=$('logo');if(d){img.src=d;img.hidden=false;$('brandtxt').classList.add('sr');$('ldel').hidden=false}else{img.removeAttribute('src');img.hidden=true;$('brandtxt').classList.remove('sr');$('ldel').hidden=true}}
+$('lfile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const h=Math.min(120,im.naturalHeight),w=Math.round(im.naturalWidth*h/im.naturalHeight),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);URL.revokeObjectURL(u);
+    try{localStorage.setItem(K,c.toDataURL('image/png'));show()}catch{alert('Das Logo konnte nicht gespeichert werden. Bitte ein kleineres Bild wählen.')}e.target.value=''};
+  im.onerror=()=>{URL.revokeObjectURL(u);alert('Diese Datei ist kein lesbares Bild.');e.target.value=''};im.src=u});
+$('ldel').addEventListener('click',()=>{try{localStorage.removeItem(K)}catch{}show()});
+show();
 }
 </script>
 </body>
